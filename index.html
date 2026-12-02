@@ -3,92 +3,176 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test Page</title>
+  <title>Very Serious Productivity Check</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: #f4f6fb;
-      color: #1f2937;
+      background: linear-gradient(135deg, #fde68a, #fca5a5);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
+      overflow: hidden;
     }
 
     .card {
       background: #fff;
-      max-width: 420px;
+      max-width: 480px;
       width: 100%;
       padding: 32px;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
       text-align: center;
+      position: relative;
     }
 
-    h1 { font-size: 1.6rem; margin-bottom: 8px; }
-    p  { color: #6b7280; margin-bottom: 24px; }
+    .emoji { font-size: 4rem; margin-bottom: 8px; transition: transform 0.3s; }
+    h1 { font-size: 1.5rem; margin-bottom: 24px; color: #1f2937; }
 
-    .count {
-      font-size: 3rem;
-      font-weight: 700;
-      margin-bottom: 24px;
-      color: #4f46e5;
+    .buttons {
+      position: relative;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
     }
-
-    .buttons { display: flex; gap: 12px; justify-content: center; }
 
     button {
       border: none;
-      padding: 10px 20px;
-      border-radius: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
       font-size: 1rem;
+      font-weight: 600;
       cursor: pointer;
-      background: #4f46e5;
-      color: #fff;
-      transition: background 0.2s, transform 0.1s;
+      transition: transform 0.15s, font-size 0.2s, padding 0.2s;
     }
-    button:hover  { background: #4338ca; }
-    button:active { transform: scale(0.96); }
-    button.secondary { background: #e5e7eb; color: #1f2937; }
-    button.secondary:hover { background: #d1d5db; }
 
-    .status { margin-top: 20px; font-size: 0.9rem; color: #10b981; }
+    #yes { background: #22c55e; color: #fff; position: relative; }
+    #no  { background: #ef4444; color: #fff; }
+
+    .message {
+      margin-top: 28px;
+      min-height: 48px;
+      font-size: 1rem;
+      color: #374151;
+    }
+
+    .excuse-box {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 2px dashed #e5e7eb;
+    }
+
+    #excuseBtn { background: #6366f1; color: #fff; }
+    #excuse {
+      margin-top: 14px;
+      font-style: italic;
+      color: #4b5563;
+      min-height: 44px;
+    }
+
+    .counter { margin-top: 16px; font-size: 0.8rem; color: #9ca3af; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px) rotate(-3deg); }
+      75% { transform: translateX(8px) rotate(3deg); }
+    }
+    .shake { animation: shake 0.3s; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Test Page</h1>
-    <p>HTML, CSS and JS are all working if the counter below responds.</p>
+  <div class="card" id="card">
+    <div class="emoji" id="emoji">🤓</div>
+    <h1>Are you going to study right now?</h1>
 
-    <div class="count" id="count">0</div>
-
-    <div class="buttons">
-      <button id="decrement">−</button>
-      <button id="reset" class="secondary">Reset</button>
-      <button id="increment">+</button>
+    <div class="buttons" id="buttons">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
     </div>
 
-    <div class="status" id="status"></div>
+    <div class="message" id="message"></div>
+
+    <div class="excuse-box">
+      <button id="excuseBtn">Generate a professional excuse</button>
+      <div id="excuse"></div>
+    </div>
+
+    <div class="counter" id="counter">Escape attempts by "Yes": 0</div>
   </div>
 
   <script>
-    const countEl = document.getElementById("count");
-    const statusEl = document.getElementById("status");
-    let count = 0;
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const message = document.getElementById("message");
+    const emoji = document.getElementById("emoji");
+    const counter = document.getElementById("counter");
+    let escapes = 0;
+    let noSize = 1;
 
-    function update() {
-      countEl.textContent = count;
-      statusEl.textContent = "Last updated: " + new Date().toLocaleTimeString();
+    const dodgeLines = [
+      "Nope. The Yes button has commitment issues.",
+      "Yes ran away. Honestly, relatable.",
+      "Studying? In this economy?",
+      "The Yes button is on a break.",
+      "Error 404: Motivation not found.",
+      "Yes button has left the chat.",
+      "Try harder. Or don't. That's kind of the point."
+    ];
+
+    // The "Yes" button runs away from the cursor
+    yesBtn.addEventListener("mouseenter", dodge);
+    yesBtn.addEventListener("touchstart", (e) => { e.preventDefault(); dodge(); });
+
+    function dodge() {
+      escapes++;
+      const x = (Math.random() - 0.5) * 300;
+      const y = (Math.random() - 0.5) * 200;
+      yesBtn.style.transform = `translate(${x}px, ${y}px) rotate(${x / 10}deg)`;
+      message.textContent = dodgeLines[Math.floor(Math.random() * dodgeLines.length)];
+      emoji.textContent = ["😏", "🏃", "🙈", "😎"][escapes % 4];
+      counter.textContent = `Escape attempts by "Yes": ${escapes}`;
+
+      // Mercy rule: after 15 tries, it gives up
+      if (escapes >= 15) {
+        yesBtn.removeEventListener("mouseenter", dodge);
+        yesBtn.style.transform = "none";
+        message.textContent = "Fine. FINE. You win. Yes button surrenders.";
+      }
     }
 
-    document.getElementById("increment").addEventListener("click", () => { count++; update(); });
-    document.getElementById("decrement").addEventListener("click", () => { count--; update(); });
-    document.getElementById("reset").addEventListener("click", () => { count = 0; update(); });
+    yesBtn.addEventListener("click", () => {
+      emoji.textContent = "🏆";
+      message.textContent = "Respect. Go open that textbook before the feeling wears off.";
+    });
 
-    console.log("JS loaded successfully");
+    // The "No" button gets bigger every click
+    noBtn.addEventListener("click", () => {
+      noSize += 0.25;
+      noBtn.style.fontSize = `${noSize}rem`;
+      noBtn.style.padding = `${12 * noSize}px ${24 * noSize}px`;
+      emoji.textContent = "😴";
+      emoji.classList.remove("shake");
+      void emoji.offsetWidth; // restart animation
+      emoji.classList.add("shake");
+      message.textContent = noSize > 2
+        ? "The No button is getting dangerously powerful."
+        : "Bold choice. The No button grows stronger.";
+    });
+
+    // Excuse generator: random parts glued together
+    const who = ["My laptop", "The Wi-Fi", "My roommate's cat", "A mysterious pigeon", "The college server", "My alarm clock"];
+    const did = ["achieved sentience and", "staged a protest and", "updated itself and", "got emotionally attached and", "entered airplane mode and"];
+    const result = ["deleted my notes.", "refused to let me log in.", "hid my charger.", "turned my PDF into a meme.", "started a 47-minute update."];
+
+    document.getElementById("excuseBtn").addEventListener("click", () => {
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      document.getElementById("excuse").textContent =
+        `"${pick(who)} ${pick(did)} ${pick(result)}"`;
+    });
   </script>
 </body>
 </html>
