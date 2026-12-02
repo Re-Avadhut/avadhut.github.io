@@ -1,15 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>HTML 5 Boilerplate</title>
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    <div>
-      <p> Hello, I am Avadhut </p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Page</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6fb;
+      color: #1f2937;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: #fff;
+      max-width: 420px;
+      width: 100%;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    p  { color: #6b7280; margin-bottom: 24px; }
+
+    .count {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #4f46e5;
+    }
+
+    .buttons { display: flex; gap: 12px; justify-content: center; }
+
+    button {
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      background: #4f46e5;
+      color: #fff;
+      transition: background 0.2s, transform 0.1s;
+    }
+    button:hover  { background: #4338ca; }
+    button:active { transform: scale(0.96); }
+    button.secondary { background: #e5e7eb; color: #1f2937; }
+    button.secondary:hover { background: #d1d5db; }
+
+    .status { margin-top: 20px; font-size: 0.9rem; color: #10b981; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Test Page</h1>
+    <p>HTML, CSS and JS are all working if the counter below responds.</p>
+
+    <div class="count" id="count">0</div>
+
+    <div class="buttons">
+      <button id="decrement">−</button>
+      <button id="reset" class="secondary">Reset</button>
+      <button id="increment">+</button>
     </div>
-  </body>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    const countEl = document.getElementById("count");
+    const statusEl = document.getElementById("status");
+    let count = 0;
+
+    function update() {
+      countEl.textContent = count;
+      statusEl.textContent = "Last updated: " + new Date().toLocaleTimeString();
+    }
+
+    document.getElementById("increment").addEventListener("click", () => { count++; update(); });
+    document.getElementById("decrement").addEventListener("click", () => { count--; update(); });
+    document.getElementById("reset").addEventListener("click", () => { count = 0; update(); });
+
+    console.log("JS loaded successfully");
+  </script>
+</body>
 </html>
